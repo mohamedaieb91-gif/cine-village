@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Fiche détaillée d'un film : synopsis, genre, acteurs, notes et date de sortie."
+    />
+    <meta name="theme-color" content="#121018" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <title>Fiche du film — Ciné Village</title>
+    <script type="module" src="/src/pages/movie.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="index.html">
+          <svg class="logo__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.5" />
+            <path d="M13 10.5v11l9-5.5z" fill="currentColor" />
+          </svg>
+          Ciné Village
+        </a>
+        <nav aria-label="Navigation principale">
+          <ul class="nav" role="list">
+            <li><a class="nav__link" href="index.html">Accueil</a></li>
+            <li><a class="nav__link" href="search.html">Rechercher</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu" class="container" tabindex="-1">
+      <a class="back-link" href="search.html">
+        <span aria-hidden="true">←</span> Rechercher un autre film
+      </a>
+
+      <!-- Titre de secours, remplacé par le <h1> de la fiche une fois le film chargé. -->
+      <h1 id="movie-fallback-title" class="page-title visually-hidden">Fiche du film</h1>
+      <p id="movie-status" class="status" role="status" aria-live="polite"></p>
+
+      <div id="movie" aria-busy="true">
+        <div class="movie-details movie-details--skeleton" aria-hidden="true">
+          <div class="movie-details__poster skeleton"></div>
+          <div class="movie-details__content">
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--line"></div>
+            <div class="skeleton skeleton--line"></div>
+            <div class="skeleton skeleton--line skeleton--short"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          © Ciné Village — Données fournies par
+          <a href="https://www.omdbapi.com/" rel="noopener">The Open Movie Database (OMDb)</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
