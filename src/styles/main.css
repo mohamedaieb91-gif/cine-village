@@ -1,0 +1,13 @@
+/*
+ * Point d'entrée des styles (Vite regroupe les @import en un seul fichier).
+ * Approche mobile-first : styles de base pour mobile, puis min-width pour tablette/desktop.
+ */
+@import './settings.css';
+@import './base.css';
+@import './layout.css';
+@import './components/button.css';
+@import './components/status.css';
+@import './components/skeleton.css';
+@import './components/movie-card.css';
+@import './components/search.css';
+@import './components/movie-details.css';

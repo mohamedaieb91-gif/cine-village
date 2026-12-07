@@ -1,0 +1,33 @@
+/* Blocs de chargement animés. */
+.skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+      90deg,
+      var(--color-surface-raised) 0%,
+      var(--color-border) 50%,
+      var(--color-surface-raised) 100%
+    )
+    0 0 / 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton--line {
+  height: 1rem;
+  margin-bottom: var(--space-xs);
+}
+
+.skeleton--short {
+  width: 50%;
+}
+
+.skeleton--title {
+  height: 2.5rem;
+  width: 70%;
+  margin-bottom: var(--space-lg);
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

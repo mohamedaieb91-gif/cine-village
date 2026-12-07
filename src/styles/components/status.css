@@ -1,0 +1,28 @@
+/* Messages de chargement, d'information et d'erreur (zone aria-live). */
+.status:empty {
+  display: none;
+}
+
+.status {
+  margin-block: var(--space-md);
+  color: var(--color-text-muted);
+}
+
+.status[data-state='error'] {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+  background: rgb(255 143 143 / 0.08);
+  color: var(--color-error);
+}
+
+.status[data-state='info'] {
+  padding: var(--space-sm) var(--space-md);
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.status[data-state='success'] {
+  font-size: var(--text-sm);
+}

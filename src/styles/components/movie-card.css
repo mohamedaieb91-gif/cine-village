@@ -1,0 +1,108 @@
+/* Grille de films : 2 colonnes sur mobile, puis remplissage automatique. */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.movie-card__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.movie-card:not(.movie-card--skeleton) .movie-card__inner:hover,
+.movie-card__inner:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-4px);
+}
+
+.movie-card__poster {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--color-surface-raised);
+}
+
+.movie-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-sm);
+}
+
+.movie-card__title {
+  font-size: var(--text-base);
+}
+
+.movie-card__year {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.movie-card__plot {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.movie-card__link {
+  margin-top: auto;
+  padding-top: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* Lien « étiré » : toute la carte devient cliquable, un seul arrêt de tabulation */
+.movie-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.movie-card__link:focus-visible {
+  outline: none;
+}
+
+.movie-card__link:focus-visible::after {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+@media (min-width: 40rem) {
+  .movie-grid {
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .movie-card__body {
+    padding: var(--space-md);
+  }
+
+  .movie-card__title {
+    font-size: var(--text-lg);
+  }
+}
+
+@media (min-width: 64rem) {
+  .movie-grid {
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  }
+}
