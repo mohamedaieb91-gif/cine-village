@@ -1,0 +1,148 @@
+/* Fiche détaillée d'un film : empilée sur mobile, 2 colonnes sur desktop. */
+.movie-details {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.movie-details__poster {
+  width: min(100%, 18rem);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  box-shadow: var(--shadow-card);
+  background: var(--color-surface-raised);
+}
+
+.movie-details__header {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.movie-details__title {
+  font-size: var(--text-3xl);
+}
+
+.movie-details__meta {
+  color: var(--color-text-muted);
+}
+
+.movie-details__section {
+  margin-top: var(--space-xl);
+}
+
+.movie-details__plot {
+  max-width: 65ch;
+  font-size: var(--text-lg);
+}
+
+/* Genres sous forme d'étiquettes */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.tags li {
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Fiche technique */
+.facts {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.facts__item {
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.facts__term {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.facts__definition {
+  margin: 0;
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-md);
+}
+
+/* Notes */
+.ratings {
+  display: grid;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.rating {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2xs) var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.rating__source {
+  font-weight: 600;
+}
+
+.rating__value {
+  color: var(--color-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rating__bar {
+  grid-column: 1 / -1;
+  height: 0.375rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-surface-raised);
+}
+
+.rating__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-velvet), var(--color-accent));
+}
+
+@media (min-width: 48rem) {
+  .movie-details {
+    grid-template-columns: minmax(14rem, 18rem) 1fr;
+    align-items: start;
+    gap: var(--space-xl);
+  }
+
+  .movie-details__poster {
+    position: sticky;
+    top: 6rem;
+    width: 100%;
+  }
+
+  .facts__item {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: var(--space-md);
+  }
+
+  .ratings {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}
