@@ -1,0 +1,18 @@
+{
+  "name": "cine-village",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site du cinéma Ciné Village : films en tendance, recherche en temps réel et fiches détaillées (données OMDb).",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  }
+}

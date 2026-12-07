@@ -1,0 +1,13 @@
+# Dépendances et build
+node_modules/
+dist/
+
+# Variables d'environnement (contient la clé API)
+.env
+.env.local
+
+# Divers
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
