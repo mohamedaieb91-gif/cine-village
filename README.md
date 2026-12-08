@@ -2,7 +2,7 @@
 
 Site web du cinéma **Ciné Village** : il présente les films en tendance, permet de rechercher un film en temps réel et affiche la fiche détaillée de chaque film. Les données viennent de l'API [OMDb (The Open Movie Database)](https://www.omdbapi.com/).
 
-> **Dépôt GitHub :** https://github.com/VOTRE-PSEUDO/cine-village
+> **Dépôt GitHub :** https://github.com/mohamedaieb91-gif/cine-village
 > **Auteur(s) :** AIEB Mohamed Amine
 
 ---
